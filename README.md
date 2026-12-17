@@ -4,7 +4,7 @@ ROBOTIS의 [cyclo_mjlab](https://github.com/ROBOTIS-GIT/cyclo_mjlab)으로 K1 �
 
 ![A/B 비교 영상](media/ab_side_by_side.webp)
 
-왼쪽 A(기본값 -0.1), 오른쪽 B(-0.02). 학습 seed 42이며 같은 초기 조건과 같은 속도 명령입니다. [mp4로 보기](media/ab_side_by_side.mp4)
+왼쪽 A(기본값 -0.1), 오른쪽 B(-0.02). 학습 seed 42이며 같은 초기 조건과 같은 속도 명령입니다. [mp4 내려받기 (1280×720)](https://github.com/bigdoremi007-jpg/k1-locomotion-reward-study/raw/main/media/ab_side_by_side.mp4)
 
 ## 결과 요약
 
@@ -69,7 +69,7 @@ ROBOTIS의 [cyclo_mjlab](https://github.com/ROBOTIS-GIT/cyclo_mjlab)으로 K1 �
 
 ### 명령별 (학습 seed 3개 평균)
 
-| 명령 | action 변화량 A | B | 관절 가속도 A | B |
+| 명령 | action 변화량 (A) | action 변화량 (B) | 관절 가속도 RMS (A) | 관절 가속도 RMS (B) |
 |---|---|---|---|---|
 | 정지 | 0.000 | 0.000 | 2.3 | 2.1 |
 | 전진 | 0.629 | 1.131 | 51.7 | 50.8 |
@@ -126,3 +126,7 @@ python logs/eval/eval_deterministic.py
 ## 출처
 
 학습 환경과 K1 모델은 ROBOTIS의 [cyclo_mjlab](https://github.com/ROBOTIS-GIT/cyclo_mjlab)(Apache License 2.0)을 사용했습니다.
+
+## 도구 사용
+
+실험 실행과 평가·그래프 스크립트 작성, 문서 정리에 AI 도구(Claude, Claude Code)를 사용했습니다.
