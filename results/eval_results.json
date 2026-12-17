@@ -1,0 +1,333 @@
+{
+ "config": {
+  "commands": {
+   "stop": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "forward": [
+    0.8,
+    0.0,
+    0.0
+   ],
+   "sideways": [
+    0.0,
+    0.4,
+    0.0
+   ],
+   "turn": [
+    0.0,
+    0.0,
+    0.8
+   ]
+  },
+  "envs_per_command": 256,
+  "eval_seed": 0,
+  "steps": 1000,
+  "warmup_steps": 100,
+  "step_dt": 0.02
+ },
+ "runs": [
+  {
+   "checkpoint": "logs/rsl_rl/k1_rev2_velocity/2026-12-16_18-05-49_baseline/model_2999.pt",
+   "init_state_hash": "3872bc215b99",
+   "deterministic_action": true,
+   "per_command": {
+    "stop": {
+     "fall_rate": 0.0,
+     "lin_vel_err_mps": 0.0008946274756453931,
+     "yaw_rate_err_radps": 0.0032318360172212124,
+     "action_rate_l2": 6.934405246283859e-05,
+     "joint_acc_rms_radps2": 2.8854854106903076
+    },
+    "forward": {
+     "fall_rate": 0.0,
+     "lin_vel_err_mps": 0.1049208790063858,
+     "yaw_rate_err_radps": 0.09482307732105255,
+     "action_rate_l2": 0.5965633392333984,
+     "joint_acc_rms_radps2": 49.27616882324219
+    },
+    "sideways": {
+     "fall_rate": 0.0,
+     "lin_vel_err_mps": 0.14850960671901703,
+     "yaw_rate_err_radps": 0.06791903078556061,
+     "action_rate_l2": 0.42643973231315613,
+     "joint_acc_rms_radps2": 31.25262451171875
+    },
+    "turn": {
+     "fall_rate": 0.0,
+     "lin_vel_err_mps": 0.10278374701738358,
+     "yaw_rate_err_radps": 0.09353132545948029,
+     "action_rate_l2": 0.36686497926712036,
+     "joint_acc_rms_radps2": 27.353256225585938
+    }
+   },
+   "overall": {
+    "fall_rate": 0.0,
+    "lin_vel_err_mps": 0.08927721505460795,
+    "yaw_rate_err_radps": 0.06487631739582866,
+    "action_rate_l2": 0.34748434871653444,
+    "joint_acc_rms_radps2": 27.691883742809296
+   },
+   "policy_std": {
+    "mean": 0.27086350321769714,
+    "min": 0.13414539396762848,
+    "max": 0.42061808705329895
+   },
+   "group": "default",
+   "train_seed": 42,
+   "run": "2026-12-16_18-05-49_baseline"
+  },
+  {
+   "checkpoint": "logs/rsl_rl/k1_rev2_velocity/2026-12-16_18-44-33_A_default_s43/model_2999.pt",
+   "init_state_hash": "3872bc215b99",
+   "deterministic_action": true,
+   "per_command": {
+    "stop": {
+     "fall_rate": 0.0,
+     "lin_vel_err_mps": 0.0006620518397539854,
+     "yaw_rate_err_radps": 0.008005263283848763,
+     "action_rate_l2": 6.416287214960903e-05,
+     "joint_acc_rms_radps2": 2.429560661315918
+    },
+    "forward": {
+     "fall_rate": 0.0,
+     "lin_vel_err_mps": 0.09046044945716858,
+     "yaw_rate_err_radps": 0.08198671042919159,
+     "action_rate_l2": 0.6513959765434265,
+     "joint_acc_rms_radps2": 52.445159912109375
+    },
+    "sideways": {
+     "fall_rate": 0.0,
+     "lin_vel_err_mps": 0.13764427602291107,
+     "yaw_rate_err_radps": 0.06855867803096771,
+     "action_rate_l2": 0.42067599296569824,
+     "joint_acc_rms_radps2": 32.738887786865234
+    },
+    "turn": {
+     "fall_rate": 0.0,
+     "lin_vel_err_mps": 0.10002835094928741,
+     "yaw_rate_err_radps": 0.1058550775051117,
+     "action_rate_l2": 0.33956658840179443,
+     "joint_acc_rms_radps2": 29.012636184692383
+    }
+   },
+   "overall": {
+    "fall_rate": 0.0,
+    "lin_vel_err_mps": 0.08219878206728026,
+    "yaw_rate_err_radps": 0.06610143231227994,
+    "action_rate_l2": 0.3529256801957672,
+    "joint_acc_rms_radps2": 29.156561136245728
+   },
+   "policy_std": {
+    "mean": 0.2687911093235016,
+    "min": 0.13728249073028564,
+    "max": 0.4052026867866516
+   },
+   "group": "default",
+   "train_seed": 43,
+   "run": "2026-12-16_18-44-33_A_default_s43"
+  },
+  {
+   "checkpoint": "logs/rsl_rl/k1_rev2_velocity/2026-12-16_19-22-12_A_default_s44/model_2999.pt",
+   "init_state_hash": "3872bc215b99",
+   "deterministic_action": true,
+   "per_command": {
+    "stop": {
+     "fall_rate": 0.0,
+     "lin_vel_err_mps": 0.000521372421644628,
+     "yaw_rate_err_radps": 0.0035655442625284195,
+     "action_rate_l2": 1.5992762200767174e-05,
+     "joint_acc_rms_radps2": 1.6598474979400635
+    },
+    "forward": {
+     "fall_rate": 0.0,
+     "lin_vel_err_mps": 0.09621093422174454,
+     "yaw_rate_err_radps": 0.09468960762023926,
+     "action_rate_l2": 0.6392322778701782,
+     "joint_acc_rms_radps2": 53.45697021484375
+    },
+    "sideways": {
+     "fall_rate": 0.0,
+     "lin_vel_err_mps": 0.1332085132598877,
+     "yaw_rate_err_radps": 0.06326863169670105,
+     "action_rate_l2": 0.42535316944122314,
+     "joint_acc_rms_radps2": 32.93399429321289
+    },
+    "turn": {
+     "fall_rate": 0.0,
+     "lin_vel_err_mps": 0.11068356782197952,
+     "yaw_rate_err_radps": 0.10248228907585144,
+     "action_rate_l2": 0.3514578342437744,
+     "joint_acc_rms_radps2": 29.232200622558594
+    }
+   },
+   "overall": {
+    "fall_rate": 0.0,
+    "lin_vel_err_mps": 0.0851560969313141,
+    "yaw_rate_err_radps": 0.06600151816383004,
+    "action_rate_l2": 0.35401481857934414,
+    "joint_acc_rms_radps2": 29.320753157138824
+   },
+   "policy_std": {
+    "mean": 0.26207372546195984,
+    "min": 0.13442721962928772,
+    "max": 0.3890842795372009
+   },
+   "group": "default",
+   "train_seed": 44,
+   "run": "2026-12-16_19-22-12_A_default_s44"
+  },
+  {
+   "checkpoint": "logs/rsl_rl/k1_rev2_velocity/2026-12-16_19-59-30_B_arate-0.02_s42/model_2999.pt",
+   "init_state_hash": "3872bc215b99",
+   "deterministic_action": true,
+   "per_command": {
+    "stop": {
+     "fall_rate": 0.0,
+     "lin_vel_err_mps": 0.0005736355669796467,
+     "yaw_rate_err_radps": 0.0026069830637425184,
+     "action_rate_l2": 3.6851619370281696e-05,
+     "joint_acc_rms_radps2": 2.2870872020721436
+    },
+    "forward": {
+     "fall_rate": 0.0,
+     "lin_vel_err_mps": 0.10263971984386444,
+     "yaw_rate_err_radps": 0.09970028698444366,
+     "action_rate_l2": 1.1179914474487305,
+     "joint_acc_rms_radps2": 51.02009963989258
+    },
+    "sideways": {
+     "fall_rate": 0.0,
+     "lin_vel_err_mps": 0.14108984172344208,
+     "yaw_rate_err_radps": 0.05491803213953972,
+     "action_rate_l2": 0.9171466827392578,
+     "joint_acc_rms_radps2": 36.011234283447266
+    },
+    "turn": {
+     "fall_rate": 0.0,
+     "lin_vel_err_mps": 0.09443345665931702,
+     "yaw_rate_err_radps": 0.09968764334917068,
+     "action_rate_l2": 0.8797215819358826,
+     "joint_acc_rms_radps2": 35.471336364746094
+    }
+   },
+   "overall": {
+    "fall_rate": 0.0,
+    "lin_vel_err_mps": 0.0846841634484008,
+    "yaw_rate_err_radps": 0.06422823638422415,
+    "action_rate_l2": 0.7287241409358103,
+    "joint_acc_rms_radps2": 31.19743937253952
+   },
+   "policy_std": {
+    "mean": 0.3994542062282562,
+    "min": 0.16034309566020966,
+    "max": 0.7218201160430908
+   },
+   "group": "B",
+   "train_seed": 42,
+   "run": "2026-12-16_19-59-30_B_arate-0.02_s42"
+  },
+  {
+   "checkpoint": "logs/rsl_rl/k1_rev2_velocity/2026-12-16_20-37-04_B_arate-0.02_s43/model_2999.pt",
+   "init_state_hash": "3872bc215b99",
+   "deterministic_action": true,
+   "per_command": {
+    "stop": {
+     "fall_rate": 0.0,
+     "lin_vel_err_mps": 0.0004900543135590851,
+     "yaw_rate_err_radps": 0.0036170342937111855,
+     "action_rate_l2": 0.0002045723085757345,
+     "joint_acc_rms_radps2": 2.2920262813568115
+    },
+    "forward": {
+     "fall_rate": 0.0,
+     "lin_vel_err_mps": 0.10382785648107529,
+     "yaw_rate_err_radps": 0.1230507344007492,
+     "action_rate_l2": 1.253418207168579,
+     "joint_acc_rms_radps2": 50.74491882324219
+    },
+    "sideways": {
+     "fall_rate": 0.0,
+     "lin_vel_err_mps": 0.13592462241649628,
+     "yaw_rate_err_radps": 0.07785435020923615,
+     "action_rate_l2": 0.8448788523674011,
+     "joint_acc_rms_radps2": 34.01660919189453
+    },
+    "turn": {
+     "fall_rate": 0.0,
+     "lin_vel_err_mps": 0.09742902964353561,
+     "yaw_rate_err_radps": 0.10343952476978302,
+     "action_rate_l2": 0.7006455659866333,
+     "joint_acc_rms_radps2": 30.909610748291016
+    }
+   },
+   "overall": {
+    "fall_rate": 0.0,
+    "lin_vel_err_mps": 0.08441789071366657,
+    "yaw_rate_err_radps": 0.07699041091836989,
+    "action_rate_l2": 0.6997867994577973,
+    "joint_acc_rms_radps2": 29.490791261196136
+   },
+   "policy_std": {
+    "mean": 0.3925989270210266,
+    "min": 0.1543135941028595,
+    "max": 0.7113776206970215
+   },
+   "group": "B",
+   "train_seed": 43,
+   "run": "2026-12-16_20-37-04_B_arate-0.02_s43"
+  },
+  {
+   "checkpoint": "logs/rsl_rl/k1_rev2_velocity/2026-12-16_21-14-35_B_arate-0.02_s44/model_2999.pt",
+   "init_state_hash": "3872bc215b99",
+   "deterministic_action": true,
+   "per_command": {
+    "stop": {
+     "fall_rate": 0.0,
+     "lin_vel_err_mps": 0.00047412316780537367,
+     "yaw_rate_err_radps": 0.0028848389629274607,
+     "action_rate_l2": 8.154474926413968e-05,
+     "joint_acc_rms_radps2": 1.7028889656066895
+    },
+    "forward": {
+     "fall_rate": 0.0,
+     "lin_vel_err_mps": 0.09627582132816315,
+     "yaw_rate_err_radps": 0.10652017593383789,
+     "action_rate_l2": 1.0212857723236084,
+     "joint_acc_rms_radps2": 50.692935943603516
+    },
+    "sideways": {
+     "fall_rate": 0.0,
+     "lin_vel_err_mps": 0.13368728756904602,
+     "yaw_rate_err_radps": 0.06700343638658524,
+     "action_rate_l2": 0.8970365524291992,
+     "joint_acc_rms_radps2": 35.94862365722656
+    },
+    "turn": {
+     "fall_rate": 0.0,
+     "lin_vel_err_mps": 0.10404627025127411,
+     "yaw_rate_err_radps": 0.1278020143508911,
+     "action_rate_l2": 0.793341875076294,
+     "joint_acc_rms_radps2": 32.59507751464844
+    }
+   },
+   "overall": {
+    "fall_rate": 0.0,
+    "lin_vel_err_mps": 0.08362087557907216,
+    "yaw_rate_err_radps": 0.07605261640856043,
+    "action_rate_l2": 0.6779364361445914,
+    "joint_acc_rms_radps2": 30.2348815202713
+   },
+   "policy_std": {
+    "mean": 0.3975057899951935,
+    "min": 0.16075535118579865,
+    "max": 0.7151396870613098
+   },
+   "group": "B",
+   "train_seed": 44,
+   "run": "2026-12-16_21-14-35_B_arate-0.02_s44"
+  }
+ ]
+}
