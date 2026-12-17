@@ -4,7 +4,7 @@ ROBOTIS의 [cyclo_mjlab](https://github.com/ROBOTIS-GIT/cyclo_mjlab)으로 K1 �
 
 ![A/B 비교 영상](media/ab_side_by_side.webp)
 
-왼쪽 A(기본값 -0.1), 오른쪽 B(-0.02). 학습 seed 42이며 같은 초기 조건과 같은 속도 명령입니다. [mp4 내려받기 (1280×720)](https://github.com/bigdoremi007-jpg/k1-locomotion-reward-study/raw/main/media/ab_side_by_side.mp4)
+왼쪽 A(기본값 -0.1), 오른쪽 B(-0.02). 학습 seed 42이며 같은 초기 조건과 같은 속도 명령입니다. [mp4 내려받기 (1280×720)](https://github.com/doyoonmin/k1-locomotion-reward-study/raw/main/media/ab_side_by_side.mp4)
 
 ## 결과 요약
 
