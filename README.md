@@ -199,7 +199,9 @@ python logs/eval/eval_dance.py
 
 코드와 실행 방법: [doyoonmin/rrbot-static-equilibrium](https://github.com/doyoonmin/rrbot-static-equilibrium)
 
-![매니퓰레이터](media/manipulator.webp)
+![매니퓰레이터와 관절 토크](media/manipulator.webp)
+
+아래 그래프는 같은 실행에서 기록한 관절 토크이고, 점선은 목표 자세에서 계산한 값입니다.
 
 로봇이 홈 위치에서 1 kg 상자까지 이동한 뒤, 상자에 닿은 상태에서 힘의 평형을 유지하는 시뮬레이션입니다. 고정된 기둥(1.9 m) 위에 회전 관절 2개와 링크 2개(0.9 m, 0.5 m)로 된 팔을 SDF로 모델링했습니다. 관절 토크는 ROS 2 노드에서 직접 계산(PD 제어 + 중력 보상, 접촉 후에는 Jᵀ F + 중력 보상)해 `ros2_control`의 effort controller(`update_rate` 100 Hz)로 보냈습니다.
 
