@@ -136,6 +136,8 @@ python logs/eval/eval_deterministic.py
 
 ### 2관절 매니퓰레이터의 정역학 시뮬레이션 (Gazebo, ROS 2, 로봇역학 수업 과제)
 
+코드와 실행 방법: [doyoonmin/rrbot-static-equilibrium](https://github.com/doyoonmin/rrbot-static-equilibrium)
+
 ![매니퓰레이터](media/manipulator.webp)
 
 로봇이 홈 위치에서 1 kg 상자까지 이동한 뒤, 상자에 닿은 상태에서 힘의 평형을 유지하는 시뮬레이션입니다. 고정된 기둥(1.9 m) 위에 회전 관절 2개와 링크 2개(0.9 m, 0.5 m)로 된 팔을 SDF로 모델링하고, `ros2_control`의 effort controller(100 Hz)로 관절 토크를 직접 계산해 넣었습니다.
