@@ -1,4 +1,5 @@
 # ROBOTIS K1 휴머노이드 보행 강화학습: action 변화 벌점 비교
+> 이 저장소의 주제는 K1 보행 강화학습입니다. 그 밖에 **2관절 매니퓰레이터 정역학 시뮬레이션(Gazebo, ROS 2)** 경험은 [맨 아래](#그-밖의-로봇-경험)에 정리했습니다.
 
 ROBOTIS의 [cyclo_mjlab](https://github.com/ROBOTIS-GIT/cyclo_mjlab)으로 K1 휴머노이드의 속도 추종 보행 정책을 학습하고, 보상 항 `action_rate_l2`의 weight가 보행에 주는 영향을 비교했습니다. **시뮬레이션(MuJoCo)까지 수행한 실험이며, 실제 로봇에는 적용하지 않았습니다.**
 
@@ -131,7 +132,7 @@ python logs/eval/eval_deterministic.py
 
 실험 실행과 평가·그래프 스크립트 작성, 문서 정리에 AI 도구(Claude, Claude Code)를 사용했습니다.
 
-# 그 밖의 로봇 경험
+## 그 밖의 로봇 경험
 
 ### 2관절 매니퓰레이터의 정역학 시뮬레이션 (Gazebo, ROS 2, 로봇역학 수업 과제)
 
