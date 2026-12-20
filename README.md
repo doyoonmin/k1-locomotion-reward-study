@@ -1,5 +1,8 @@
 # ROBOTIS K1 휴머노이드 보행 강화학습: action 변화 벌점 비교
-> 이 저장소의 주제는 K1 보행 강화학습입니다. 그 밖에 **2관절 매니퓰레이터 정역학 시뮬레이션(Gazebo, ROS 2), 볼앤빔 PID 제어(Arduino), LiDAR와 초음파 센서로 유리창을 감지하는 모바일 로봇 (Raspberry Pi, Arduino)** 경험은 [맨 아래](#그-밖의-로봇-경험)에 정리했습니다.
+
+> **이 저장소:** K1 보행 강화학습의 보상 비교, 관측 노이즈·외부 밀기 평가, 춤 동작 모방 학습 (MuJoCo, MJLab)
+>
+> **그 밖의 로봇 경험:** 2관절 로봇팔(ROS 2, Gazebo), 볼앤빔 PID(Arduino), 유리창 감지 로봇(Raspberry Pi, Arduino) → [맨 아래](#그-밖의-로봇-경험)
 
 ROBOTIS의 [cyclo_mjlab](https://github.com/ROBOTIS-GIT/cyclo_mjlab)으로 K1 휴머노이드의 속도 추종 보행 정책을 학습하고, 보상 항 `action_rate_l2`의 weight가 보행에 주는 영향을 비교했습니다. **시뮬레이션(MuJoCo)까지 수행한 실험이며, 실제 로봇에는 적용하지 않았습니다.**
 
@@ -13,7 +16,7 @@ ROBOTIS의 [cyclo_mjlab](https://github.com/ROBOTIS-GIT/cyclo_mjlab)으로 K1 �
 
 | 지표 | A (-0.1) | B (-0.02) | 변화 |
 |---|---|---|---|
-| 선속도 오차 (m/s) | 0.0855 | 0.0842 | -1.5%, seed 간 차이 안 |
+| 선속도 오차 (m/s) | 0.0855 | 0.0842 | -1.5%, seed 간 차이보다 작음 |
 | 회전 속도 오차 (rad/s) | 0.0657 | 0.0724 | +10%, seed 3개 중 2개만 증가 |
 | action 변화량 | 0.351 | 0.702 | **2.0배** |
 | 관절 가속도 RMS (rad/s²) | 28.7 | 30.3 | +5.5% |
