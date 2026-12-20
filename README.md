@@ -215,7 +215,9 @@ python logs/eval/eval_dance.py
 
 코드, 영상, 실험 로그: [doyoonmin/ball-beam-pid](https://github.com/doyoonmin/ball-beam-pid)
 
-![볼앤빔 장치](media/ball_beam.jpg)
+![볼앤빔 실험](media/ball_beam.webp)
+
+목표를 15 cm에서 19 cm로 바꾼 뒤 손으로 공을 민 실험입니다. 아래는 같은 시간의 공 위치와 PID 출력입니다.
 
 빔의 기울기를 조절해 탁구공을 목표 위치로 보내는 장치를 직접 만들고 제어했습니다.
 
