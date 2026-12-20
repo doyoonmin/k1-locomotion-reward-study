@@ -147,8 +147,3 @@ python logs/eval/eval_deterministic.py
 | 1. 상자 위로 접근 | 0–3초 | 코사인 보간 관절 궤적 + PD 제어 + 중력 보상 |
 | 2. 상자 옆면에 밀착 | 3–6초 | 같은 방식으로 팔을 펴며 접촉 |
 | 3. 정적 평형 유지 | 6초 이후 | τ = Jᵀ F (수평 2 N) + 중력 보상, 상자는 정지 상태 유지 |
-
-### 기타
-
-- **유리창 감지 4WD 모바일 로봇:** RPLiDAR A1과 초음파 센서의 거리 차이로 유리창 감지 (Raspberry Pi, Arduino)
-- **TurtleBot3 SLAM:** 실제 로봇으로 SLAM 지도 작성
