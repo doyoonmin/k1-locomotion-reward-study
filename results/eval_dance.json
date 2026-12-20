@@ -1,0 +1,121 @@
+{
+ "checkpoint": "model_29999.pt",
+ "eval_seed": 0,
+ "conditions": {
+  "clean": {
+   "noise": false,
+   "push_scale": 0.0,
+   "envs": 1024,
+   "clip_steps": 298,
+   "clip_seconds": 5.96,
+   "joints": 23,
+   "final_frame_check": 299,
+   "success_rate": 1.0,
+   "failures": 0,
+   "failure_causes": {},
+   "failure_time_median_s": null,
+   "body_pos_error_m": 0.024138157384082575,
+   "joint_pos_rms_rad": 0.0885404586391961,
+   "torso_drift_end_mean_m": 0.13720233738422394,
+   "torso_drift_end_p95_m": 0.32981374859809875,
+   "torso_drift_peak_mean_m": 0.17426149547100067
+  },
+  "noise": {
+   "noise": true,
+   "push_scale": 0.0,
+   "envs": 1024,
+   "clip_steps": 298,
+   "clip_seconds": 5.96,
+   "joints": 23,
+   "final_frame_check": 299,
+   "success_rate": 1.0,
+   "failures": 0,
+   "failure_causes": {},
+   "failure_time_median_s": null,
+   "body_pos_error_m": 0.02486634561354482,
+   "joint_pos_rms_rad": 0.09041898438844505,
+   "torso_drift_end_mean_m": 0.14389477670192719,
+   "torso_drift_end_p95_m": 0.3413686454296112,
+   "torso_drift_peak_mean_m": 0.1843152493238449
+  },
+  "noise_push1": {
+   "noise": true,
+   "push_scale": 1.0,
+   "envs": 1024,
+   "clip_steps": 298,
+   "clip_seconds": 5.96,
+   "joints": 23,
+   "final_frame_check": 299,
+   "success_rate": 1.0,
+   "failures": 0,
+   "failure_causes": {},
+   "failure_time_median_s": null,
+   "body_pos_error_m": 0.0270856566439639,
+   "joint_pos_rms_rad": 0.09461272762925833,
+   "torso_drift_end_mean_m": 0.21633408963680267,
+   "torso_drift_end_p95_m": 0.4632642865180969,
+   "torso_drift_peak_mean_m": 0.27115440368652344
+  },
+  "noise_push2": {
+   "noise": true,
+   "push_scale": 2.0,
+   "envs": 1024,
+   "clip_steps": 298,
+   "clip_seconds": 5.96,
+   "joints": 23,
+   "final_frame_check": 299,
+   "success_rate": 0.9951171875,
+   "failures": 5,
+   "failure_causes": {
+    "reference_body_height": 5
+   },
+   "failure_time_median_s": 3.82,
+   "body_pos_error_m": 0.031222562178269814,
+   "joint_pos_rms_rad": 0.10553474520566572,
+   "torso_drift_end_mean_m": 0.5042341351509094,
+   "torso_drift_end_p95_m": 1.1003808975219727,
+   "torso_drift_peak_mean_m": 0.5793811678886414
+  },
+  "noise_push3": {
+   "noise": true,
+   "push_scale": 3.0,
+   "envs": 1024,
+   "clip_steps": 298,
+   "clip_seconds": 5.96,
+   "joints": 23,
+   "final_frame_check": 299,
+   "success_rate": 0.892578125,
+   "failures": 110,
+   "failure_causes": {
+    "reference_body_height": 108,
+    "reference_anchor_height": 2
+   },
+   "failure_time_median_s": 3.78,
+   "body_pos_error_m": 0.03756078181165119,
+   "joint_pos_rms_rad": 0.12239623680700308,
+   "torso_drift_end_mean_m": 0.955883264541626,
+   "torso_drift_end_p95_m": 2.0244946479797363,
+   "torso_drift_peak_mean_m": 1.0596842765808105
+  },
+  "zero_action": {
+   "noise": false,
+   "push_scale": 0.0,
+   "envs": 1024,
+   "clip_steps": 298,
+   "clip_seconds": 5.96,
+   "joints": 23,
+   "final_frame_check": null,
+   "success_rate": 0.0,
+   "failures": 1024,
+   "failure_causes": {
+    "reference_body_height": 1024
+   },
+   "failure_time_median_s": 0.86,
+   "body_pos_error_m": 0.10199472787818534,
+   "joint_pos_rms_rad": 0.25347969414860166,
+   "torso_drift_end_mean_m": null,
+   "torso_drift_end_p95_m": null,
+   "torso_drift_peak_mean_m": null
+  }
+ }
+}

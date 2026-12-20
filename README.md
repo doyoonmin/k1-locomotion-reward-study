@@ -22,6 +22,7 @@ ROBOTIS의 [cyclo_mjlab](https://github.com/ROBOTIS-GIT/cyclo_mjlab)으로 K1 �
 - 벌점을 줄여도 **속도 추종은 좋아지지 않았고**, 정책 출력의 변화만 약 2배로 커졌습니다.
 - 학습 중 지표에서는 B의 회전 오차가 22% 크고 action 변화량이 2.9배였지만, 탐색 노이즈를 끄자 차이가 각각 10%와 2.0배로 줄었습니다. **학습 중 지표만으로는 정책 차이를 과대평가할 수 있었습니다.**
 - 추가로 관측 노이즈와 밀기를 넣어 평가하니, 두 그룹 모두 학습 때 세기까지는 넘어지지 않았고 2배부터 넘어지기 시작했습니다. ([추가 평가](#추가-평가-관측-노이즈와-외부-밀기))
+- 같은 로봇으로 6초짜리 춤 동작을 따라 하는 정책도 학습해 평가했습니다. ([춤 동작 모방 학습](#추가-실험-춤-동작-모방-학습))
 
 ## 가설
 
@@ -109,12 +110,38 @@ action 변화량은 움직이는 명령 3개에서 모든 seed가 같은 방향�
 - 넘어진 비율에서 A와 B의 차이는 seed 간 차이보다 작아, 벌점이 외란에 버티는 능력을 바꿨다고 보기 어렵습니다.
 - 노이즈만 넣어도 회전 오차가 A는 0.066에서 0.111 rad/s로, B는 0.072에서 0.122 rad/s로 커졌습니다. action 변화량은 A 0.61, B 1.52로 차이가 2.0배에서 2.5배로 벌어져, B가 관측 노이즈에 더 민감하게 반응했습니다.
 
+## 추가 실험: 춤 동작 모방 학습
+
+![춤 동작 모방](media/dance1.webp)
+
+왼쪽 흰색이 학습한 정책, 오른쪽 초록색이 기준 동작입니다. [mp4 내려받기](https://github.com/doyoonmin/k1-locomotion-reward-study/raw/main/media/dance1.mp4)
+
+cyclo_mjlab에 들어 있는 `Dance1` 과제(약 6초)를 학습했습니다. 기준 동작과 보상은 ROBOTIS가 제공한 설정 그대로이고, GPU 메모리(12 GB)가 부족해 병렬 환경 수만 4096개에서 2048개로 줄였습니다. 30,000회 학습에 5시간 54분이 걸렸습니다(RTX 4070 Ti, seed 42).
+
+시작 자세와 속도를 무작위로 조금씩 바꾼 환경 1024개에서 처음부터 끝까지 한 번씩 실행했습니다. 높이, 기울기, 손발 위치가 학습 때의 중단 기준을 넘지 않고 끝까지 가면 완주입니다.
+
+| 조건 | 완주율 | 신체 위치 오차 | 관절 각도 오차 (RMS) | 끝났을 때 위치 이탈 |
+|---|---|---|---|---|
+| 방해 없음 | 100% | 2.4 cm | 0.089 rad | 14 cm |
+| 노이즈 | 100% | 2.5 cm | 0.090 rad | 14 cm |
+| 노이즈 + 밀기 1배 | 100% | 2.7 cm | 0.095 rad | 22 cm |
+| 노이즈 + 밀기 2배 | 99.5% | 3.1 cm | 0.106 rad | 50 cm |
+| 노이즈 + 밀기 3배 | 89.3% | 3.8 cm | 0.122 rad | 96 cm |
+| 비교: 정책 없이 기본 자세 유지 | 0% | – | – | – |
+
+신체 위치 오차는 몸통을 기준으로 맞춘 뒤 잰 값이고, 위치 이탈은 몸통이 바닥에서 기준 동작의 위치와 떨어진 거리입니다. 오차는 중단되기 전까지, 이탈은 완주한 환경만 평균했습니다.
+
+- 학습 때 겪은 세기까지는 모두 완주했고, **자세는 2~3 cm 오차로 따라 했습니다.**
+- 반면 **바닥에서의 위치는 평균 14 cm 벗어난 채 끝났고**, 밀기가 세질수록 더 벗어났습니다. 정책의 관측에 기준 위치와의 거리가 없어 벗어난 것을 스스로 알 수 없기 때문으로 보입니다.
+- 기준 동작이 끝나면 환경이 로봇을 시작 자세로 되돌리므로, 학습 로그의 30초 생존은 약 6초 동작을 여러 번 나눠 성공한 것입니다. 쉬지 않고 이어서 반복하는 것은 평가하지 않았습니다.
+
 ## 한계
 
 - 학습 seed가 그룹당 3개라서 회전 오차의 차이는 확정할 수 없습니다.
 - weight를 두 값만 비교했습니다.
 - 평지에서 고정된 명령 4개로만 평가했습니다.
 - 밀기는 몸통 속도를 순간적으로 바꾸는 방식이라 실제 충격과 다르고, 평가에 쓴 무작위 seed는 1개입니다.
+- 춤 동작은 학습 seed 1개, 동작 1개의 결과입니다.
 - 실제 로봇에서는 검증하지 않았습니다.
 
 ## 재현 방법
@@ -131,6 +158,11 @@ python scripts/reinforcement_learning/train.py Cyclo-Velocity-Flat-K1-Rev2-v0 \
 python scripts/reinforcement_learning/train.py Cyclo-Velocity-Flat-K1-Rev2-v0 \
   --env.scene.num-envs 4096 --agent.max-iterations 3000 --agent.seed 42 \
   --agent.logger tensorboard --env.rewards.action-rate-l2.weight -0.02
+
+# 춤 동작 모방
+python scripts/reinforcement_learning/train.py Cyclo-BeyondMimic-K1-Rev2-Dance1 \
+  --env.scene.num-envs 2048 --agent.seed 42 --agent.run-name dance1_s42_n2048 \
+  --agent.logger tensorboard
 ```
 
 평가할 때는 이 저장소의 `scripts/*.py`를 cyclo_mjlab의 `logs/eval/`에 복사하고, 스크립트 안의 실행 폴더 이름을 자신의 것으로 바꿉니다.
@@ -138,6 +170,7 @@ python scripts/reinforcement_learning/train.py Cyclo-Velocity-Flat-K1-Rev2-v0 \
 ```bash
 python logs/eval/eval_deterministic.py
 python logs/eval/eval_robustness.py
+python logs/eval/eval_dance.py
 ```
 
 ## 파일
@@ -145,8 +178,9 @@ python logs/eval/eval_robustness.py
 - `scripts/run_baseline.sh`, `scripts/run_sweep.sh`: 학습에 사용한 스크립트
 - `scripts/eval_deterministic.py`: 평가
 - `scripts/eval_robustness.py`: 관측 노이즈와 밀기를 넣은 평가
-- `scripts/plot_eval.py`, `scripts/render_videos.py`: 그래프와 영상
-- `results/eval_results.json`, `results/eval_robustness.json`: 평가 원자료
+- `scripts/eval_dance.py`: 춤 동작 평가
+- `scripts/plot_eval.py`, `scripts/render_videos.py`, `scripts/render_dance.py`: 그래프와 영상
+- `results/eval_results.json`, `results/eval_robustness.json`, `results/eval_dance.json`: 평가 원자료
 
 ## 출처
 
